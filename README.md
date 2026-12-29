@@ -6,13 +6,13 @@ Rhythmia is a free companion for planning workouts and organizing your day. You 
 
 This preview is for **Apple silicon Macs running macOS 15 or later**. Check **Apple menu → About This Mac** for your chip and macOS version.
 
-> **Use a fresh profile with sample data.** Avoid replacing a profile from an iPhone JSON backup. Some backups omit built-in exercises, which can leave the Mac exercise library empty. If you have an older Rhythmia database with a program week whose internal ID is `standalone`, avoid opening it in this preview. The week may disappear from its program. The app opens the last active profile automatically. If you are unsure about an existing database, keep your current app and wait for an update.
+> **Back up your data before you pair, import, or upgrade.** Pairing can transfer records immediately in both directions. Replacing a workspace from a JSON backup can overwrite existing content. Keep the original file and try imports in a separate Mac profile first.
 
 ## Install
 
-1. Open [Releases](https://github.com/nichecodes/rhythmia-mac-releases-/releases) and choose the Mac version you want. Under **Assets**, download **RhythmiaMac.zip**. GitHub’s two **Source code** archives contain repository files only. If there is no app ZIP, a download is not available yet.
+1. Open [Rhythmia for Mac 1.0 (8)](https://github.com/nichecodes/rhythmia-mac-releases-/releases/tag/v1.0.0-preview.8). Under **Assets**, download **RhythmiaMac.zip**. GitHub’s two **Source code** archives contain repository files only.
 2. Double-click the ZIP in Downloads if your browser has not expanded it. Drag the app into **Applications** and open it there.
-3. Check the developer and confirm the usual first-launch prompt. If macOS cannot verify the developer or says the app is damaged, stop. Download again from Releases or contact support. Keep Gatekeeper enabled.
+3. Check that the developer is **ANEESH MALHOTRA** and confirm the usual first-launch prompt. If macOS cannot verify the developer or says the app is damaged, stop. Download again from Releases or contact support. Keep Gatekeeper enabled.
 
 To verify a download yourself, keep the original ZIP and download **RhythmiaMac.zip.sha256** to the same folder. In Terminal, run the following from that folder. The expected result is `RhythmiaMac.zip: OK`.
 
@@ -35,15 +35,28 @@ Rhythmia creates a local profile on first launch. Open **Settings** with **⌘,*
 
 ## Pair your iPhone
 
-Pairing is optional. For this preview, use sample profiles on both devices. Review sharing choices before connecting. Changes can transfer automatically.
+Pairing is optional and requires the Rhythmia iPhone app with **Mac companion** in Settings. If you only want to try the Mac app, skip this section. You can plan workouts and tasks without the phone.
+
+The QR code connects to the active Mac profile. Check **Profiles & Data** before generating it. An iPhone workout profile sets training goals and does not isolate your other records. For a test with sample data, use a phone that contains only sample data. If both devices have independent copies of the same old backup, avoid pairing them until you have checked for duplicate workouts.
 
 1. Put both devices on the same trusted Wi-Fi network. Open Rhythmia on each, unlock the iPhone and allow Local Network access on both devices.
 2. On Mac, open **Settings → Sync & Pairing**. Scroll to **iPhone Companion & Pairing**. If the host is paused, click **Start Host**. Choose **Pair iPhone with QR Code**.
 3. On iPhone, open **Rhythmia → Settings → Mac companion → Scan Mac QR Code**. Allow camera access and scan the code. The code contains private pairing credentials. Never post it or send it to support.
-4. Confirm the phone appears on the Mac. If prompted, choose **Review Initial Merge** and check which records will be kept before continuing.
-5. Create a sample task on Mac and press **⌘S** to request **Sync Now**. Keep both apps open. Check **Last successful sync** and confirm the task appears once on iPhone. Complete it on the phone, tap **Sync Now** there and check the change on Mac.
+4. Confirm the phone appears on the Mac. On iPhone, use **Review Initial Merge** if offered. Some records may already have transferred. Review conflicts on either device. On Mac, check **Paired Devices → Local sharing** for that phone.
+5. Create a sample task on Mac and press **⌘S** to request **Sync Now**. Keep both apps open. If **Automatic sync** is off on iPhone, tap **Sync Now** there too. Check **Last successful sync** and confirm the task appears once on iPhone. Complete it on the phone, tap **Sync Now** there and check the change on Mac.
 
 Pairing does not require iCloud Drive. Leave Drive disconnected for this test. Health sharing is optional and controlled separately on the phone. **Health & Stats** shows available records. In the Mac’s **Settings → Morning & Health**, review the options before requesting a health update.
+
+## Importing an older backup
+
+1. In **Settings → Profiles & Data**, create a new profile and make it active.
+2. In **Workout Planner**, open the **…** menu for **More workout actions**. Choose **Import or export a plan… → Import JSON → Load .json File…**.
+3. Choose your backup and confirm the active profile before pressing **Import into Workspace**. A full backup replaces the workspace.
+4. After import, verify the exercise library, program weeks and completed workouts before pairing.
+
+A plain iPhone backup can omit built-in exercises. This version restores the defaults and keeps customizations and hidden entries. An older JSON file that omitted deleted defaults without recording them as hidden can make those exercises visible again.
+
+If a legacy program used the internal week ID `standalone`, reopening the profile assigns that week a new ID and keeps its workout history. Ordinary one-off workouts remain separate. A history made up entirely of one-off workouts may contribute to all-time totals without appearing in the summary day picker.
 
 ## Privacy and backups
 
